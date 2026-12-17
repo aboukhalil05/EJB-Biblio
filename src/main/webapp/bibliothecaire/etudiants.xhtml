@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-bibliothecaire.xhtml">
+
+    <ui:define name="title">Gestion des étudiants</ui:define>
+
+    <ui:define name="content">
+        <h1>Gestion des étudiants</h1>
+
+        <h:messages style="color: red;"/>
+
+        <h:form>
+            <h2>Ajouter ou modifier un étudiant</h2>
+
+            <h:panelGrid columns="2" cellpadding="8">
+                <h:outputLabel value="Nom :"/>
+                <h:inputText value="#{etudiantBean.etudiant.nom}"
+                             required="true"/>
+
+                <h:outputLabel value="Email :"/>
+                <h:inputText value="#{etudiantBean.etudiant.email}"
+                             required="true"/>
+
+                <h:outputLabel value="Téléphone :"/>
+                <h:inputText value="#{etudiantBean.etudiant.tele}"/>
+
+                <h:outputLabel value="Mot de passe :"/>
+                <h:inputSecret value="#{etudiantBean.etudiant.motDePasse}"/>
+            </h:panelGrid>
+
+            <h:commandButton value="Enregistrer"
+                             action="#{etudiantBean.enregistrer}"/>
+
+            <h:commandButton value="Nouveau"
+                             action="#{etudiantBean.nouveau}"
+                             immediate="true"/>
+        </h:form>
+
+        <hr/>
+
+        <h2>Liste des étudiants</h2>
+
+        <h:form>
+            <h:dataTable value="#{etudiantBean.etudiants}" var="e"
+                         border="1" cellpadding="8">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{e.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Nom</f:facet>
+                    #{e.nom}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Email</f:facet>
+                    #{e.email}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Téléphone</f:facet>
+                    #{e.tele}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+
+                    <h:commandButton value="Modifier"
+                                     action="#{etudiantBean.modifier(e)}"/>
+
+                    <h:commandButton value="Supprimer"
+                                     action="#{etudiantBean.supprimer(e.id)}"
+                                     onclick="return confirm('Supprimer cet étudiant ?');"/>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

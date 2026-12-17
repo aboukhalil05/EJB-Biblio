@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-bibliothecaire.xhtml">
+
+    <ui:define name="title">Gestion des livres</ui:define>
+
+    <ui:define name="content">
+        <h1>Gestion des livres</h1>
+        <p>Ajouter et gérer les ouvrages de la bibliothèque.</p>
+
+        <h:messages style="color: red;"/>
+
+        <h:form>
+            <h2>Formulaire du livre</h2>
+
+            <h:panelGrid columns="2" cellpadding="8">
+                <h:outputLabel value="Titre :"/>
+                <h:inputText value="#{livreBean.livre.titre}" required="true"/>
+
+                <h:outputLabel value="ISBN :"/>
+                <h:inputText value="#{livreBean.livre.isbn}" required="true"/>
+
+                <h:outputLabel value="Genre :"/>
+                <h:inputText value="#{livreBean.livre.genre}"/>
+
+                <h:outputLabel value="Année de publication :"/>
+                <h:inputText value="#{livreBean.livre.anneePublication}"/>
+
+                <h:outputLabel value="Stock :"/>
+                <h:inputText value="#{livreBean.livre.stock}"/>
+
+                <h:outputLabel value="Auteur :"/>
+                <h:selectOneMenu value="#{livreBean.auteurId}" required="true">
+                    <f:selectItem itemLabel="Choisir un auteur" itemValue=""
+                                  noSelectionOption="true"/>
+                    <f:selectItems value="#{livreBean.auteurs}"
+                                   var="a"
+                                   itemValue="#{a.id}"
+                                   itemLabel="#{a.nom}"/>
+                </h:selectOneMenu>
+
+                <h:outputLabel value="Catégorie :"/>
+                <h:selectOneMenu value="#{livreBean.categorieId}" required="true">
+                    <f:selectItem itemLabel="Choisir une catégorie" itemValue=""
+                                  noSelectionOption="true"/>
+                    <f:selectItems value="#{livreBean.categories}"
+                                   var="c"
+                                   itemValue="#{c.id}"
+                                   itemLabel="#{c.libelle}"/>
+                </h:selectOneMenu>
+            </h:panelGrid>
+
+            <h:commandButton value="Enregistrer"
+                             action="#{livreBean.enregistrer}"/>
+            <h:commandButton value="Nouveau"
+                             action="#{livreBean.nouveau}"
+                             immediate="true"/>
+        </h:form>
+
+        <hr/>
+
+        <h2>Liste des livres</h2>
+
+        <h:form>
+            <h:dataTable value="#{livreBean.livres}" var="l"
+                         border="1" cellpadding="8">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{l.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Titre</f:facet>
+                    #{l.titre}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">ISBN</f:facet>
+                    #{l.isbn}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Genre</f:facet>
+                    #{l.genre}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Année</f:facet>
+                    #{l.anneePublication}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Stock</f:facet>
+                    #{l.stock}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Disponibilité</f:facet>
+                    #{l.disponible ? 'Disponible' : 'Indisponible'}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Auteur</f:facet>
+                    #{l.auteur.nom}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Catégorie</f:facet>
+                    #{l.categorie.libelle}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+
+                    <h:commandButton value="Modifier"
+                                     action="#{livreBean.modifier(l)}"/>
+
+                    <h:commandButton value="Supprimer"
+                                     action="#{livreBean.supprimer(l.id)}"
+                                     onclick="return confirm('Supprimer ce livre ?');"/>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

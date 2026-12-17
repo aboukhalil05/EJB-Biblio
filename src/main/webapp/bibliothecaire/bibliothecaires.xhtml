@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-bibliothecaire.xhtml">
+
+    <ui:define name="title">Gestion des bibliothécaires</ui:define>
+
+    <ui:define name="content">
+        <h1>Gestion des bibliothécaires</h1>
+
+        <h:messages style="color: red;"/>
+
+        <h:form>
+            <h2>Ajouter ou modifier un bibliothécaire</h2>
+
+            <h:panelGrid columns="2" cellpadding="8">
+                <h:outputLabel value="Nom :"/>
+                <h:inputText value="#{bibliothecaireBean.bibliothecaire.nom}"
+                             required="true"/>
+
+                <h:outputLabel value="Email :"/>
+                <h:inputText value="#{bibliothecaireBean.bibliothecaire.email}"
+                             required="true"/>
+
+                <h:outputLabel value="Matricule :"/>
+                <h:inputText value="#{bibliothecaireBean.bibliothecaire.matricule}"
+                             required="true"/>
+
+                <h:outputLabel value="Mot de passe :"/>
+                <h:inputSecret value="#{bibliothecaireBean.bibliothecaire.motDePasse}"/>
+            </h:panelGrid>
+
+            <h:commandButton value="Enregistrer"
+                             action="#{bibliothecaireBean.enregistrer}"/>
+
+            <h:commandButton value="Nouveau"
+                             action="#{bibliothecaireBean.nouveau}"
+                             immediate="true"/>
+        </h:form>
+
+        <hr/>
+
+        <h2>Liste des bibliothécaires</h2>
+
+        <h:form>
+            <h:dataTable value="#{bibliothecaireBean.bibliothecaires}" var="b"
+                         border="1" cellpadding="8">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{b.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Nom</f:facet>
+                    #{b.nom}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Email</f:facet>
+                    #{b.email}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Matricule</f:facet>
+                    #{b.matricule}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+
+                    <h:commandButton value="Modifier"
+                                     action="#{bibliothecaireBean.modifier(b)}"/>
+
+                    <h:commandButton value="Supprimer"
+                                     action="#{bibliothecaireBean.supprimer(b.id)}"
+                                     onclick="return confirm('Supprimer ce bibliothécaire ?');"/>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

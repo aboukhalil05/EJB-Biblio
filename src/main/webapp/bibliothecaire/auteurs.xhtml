@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-bibliothecaire.xhtml">
+
+    <ui:define name="title">Gestion des auteurs</ui:define>
+
+    <ui:define name="content">
+        <h1>Gestion des auteurs</h1>
+
+        <h:messages style="color: red;"/>
+
+        <h:form>
+            <h2>Ajouter ou modifier un auteur</h2>
+
+            <h:panelGrid columns="2" cellpadding="8">
+                <h:outputLabel value="Nom :"/>
+                <h:inputText value="#{auteurBean.auteur.nom}" required="true"/>
+
+                <h:outputLabel value="Nationalité :"/>
+                <h:inputText value="#{auteurBean.auteur.nationalite}"/>
+            </h:panelGrid>
+
+            <h:commandButton value="Enregistrer"
+                             action="#{auteurBean.enregistrer}"/>
+
+            <h:commandButton value="Nouveau"
+                             action="#{auteurBean.nouveau}"
+                             immediate="true"/>
+        </h:form>
+
+        <hr/>
+
+        <h2>Liste des auteurs</h2>
+
+        <h:form>
+            <h:dataTable value="#{auteurBean.auteurs}" var="a"
+                         border="1" cellpadding="8">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{a.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Nom</f:facet>
+                    #{a.nom}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Nationalité</f:facet>
+                    #{a.nationalite}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+
+                    <h:commandButton value="Modifier"
+                                     action="#{auteurBean.modifier(a)}"/>
+
+                    <h:commandButton value="Supprimer"
+                                     action="#{auteurBean.supprimer(a.id)}"
+                                     onclick="return confirm('Supprimer cet auteur ?');"/>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

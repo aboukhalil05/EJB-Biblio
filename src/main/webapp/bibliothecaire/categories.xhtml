@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-bibliothecaire.xhtml">
+
+    <ui:define name="title">Gestion des catégories</ui:define>
+
+    <ui:define name="content">
+        <h1>Gestion des catégories</h1>
+
+        <h:messages style="color: red;"/>
+
+        <h:form>
+            <h2>Ajouter ou modifier une catégorie</h2>
+
+            <h:panelGrid columns="2" cellpadding="8">
+                <h:outputLabel value="Libellé :"/>
+                <h:inputText value="#{categorieBean.categorie.libelle}"
+                             required="true"/>
+
+                <h:outputLabel value="Description :"/>
+                <h:inputTextarea value="#{categorieBean.categorie.description}"
+                                 rows="4" cols="30"/>
+            </h:panelGrid>
+
+            <h:commandButton value="Enregistrer"
+                             action="#{categorieBean.enregistrer}"/>
+
+            <h:commandButton value="Nouveau"
+                             action="#{categorieBean.nouveau}"
+                             immediate="true"/>
+        </h:form>
+
+        <hr/>
+
+        <h2>Liste des catégories</h2>
+
+        <h:form>
+            <h:dataTable value="#{categorieBean.categories}" var="c"
+                         border="1" cellpadding="8">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{c.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Libellé</f:facet>
+                    #{c.libelle}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Description</f:facet>
+                    #{c.description}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+
+                    <h:commandButton value="Modifier"
+                                     action="#{categorieBean.modifier(c)}"/>
+
+                    <h:commandButton value="Supprimer"
+                                     action="#{categorieBean.supprimer(c.id)}"
+                                     onclick="return confirm('Supprimer cette catégorie ?');"/>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

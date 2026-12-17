@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>
+        <ui:insert name="title">Espace Étudiant</ui:insert>
+    </title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #163b65;
+            color: white;
+            padding: 25px 15px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #2563a6;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .logout {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar a {
+                display: inline-block;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <h2>Bibliothèque</h2>
+
+            <h:link outcome="/etudiant/dashboard"
+                    value="Tableau de bord"/>
+
+            <h:link outcome="/etudiant/catalogue"
+                    value="Catalogue des livres"/>
+
+            <h:link outcome="/etudiant/mes-emprunts"
+                    value="Mes emprunts"/>
+
+            <h:link outcome="/etudiant/profil"
+                    value="Mon profil"/>
+
+        </aside>
+
+        <div class="main">
+
+            <header class="topbar">
+
+                <strong>Espace Étudiant</strong>
+
+                <h:form>
+                    <h:commandButton value="Déconnexion"
+                                     action="#{loginBean.deconnecter}"
+                                     styleClass="logout"/>
+                </h:form>
+
+            </header>
+
+            <main class="content">
+
+                <ui:insert name="content">
+                    Contenu de la page
+                </ui:insert>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</h:body>
+</html>

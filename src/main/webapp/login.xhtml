@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Connexion | Bibliothèque Universitaire</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            width: 400px;
+            max-width: 92%;
+            padding: 38px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.08);
+        }
+
+        .login-container h1 {
+            text-align: center;
+            color: #163b65;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .field input:focus {
+            outline: none;
+            border-color: #2563a6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: #163b65;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #2563a6;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #2563a6;
+            text-decoration: none;
+        }
+
+        .messages {
+            color: #b91c1c;
+            margin-bottom: 15px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="login-container">
+
+        <h1>Connexion</h1>
+
+        <p class="subtitle">
+            Accédez à votre espace bibliothèque
+        </p>
+
+        <h:form>
+
+            <h:messages styleClass="messages"/>
+
+            <div class="field">
+                <h:outputLabel for="email" value="Adresse e-mail"/>
+
+                <h:inputText id="email"
+                             value="#{loginBean.email}"
+                             required="true"
+                             requiredMessage="Veuillez saisir votre adresse e-mail."
+                             validatorMessage="Adresse e-mail invalide.">
+                    <f:validateRegex
+                            pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$"/>
+                </h:inputText>
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="password" value="Mot de passe"/>
+
+                <h:inputSecret id="password"
+                               value="#{loginBean.motDePasse}"
+                               required="true"
+                               requiredMessage="Veuillez saisir votre mot de passe."/>
+            </div>
+
+            <h:commandButton value="Se connecter"
+                             action="#{loginBean.connecter}"
+                             styleClass="submit-btn"/>
+
+        </h:form>
+
+        <h:link outcome="index"
+                value="Retour à l'accueil"
+                styleClass="back-link"/>
+
+    </div>
+
+</h:body>
+</html>

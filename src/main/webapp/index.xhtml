@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+
+<h:head>
+    <title>Bibliothèque Universitaire | Accueil</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #163b65;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .login-link {
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #163b65, #2563a6);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f0b429;
+            color: #163b65;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 55px 8%;
+        }
+
+        .feature {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+
+        .feature h3 {
+            color: #163b65;
+        }
+
+        footer {
+            background: #163b65;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <header>
+        <h2>Bibliothèque Universitaire</h2>
+        <h:link outcome="login" value="Connexion"
+                styleClass="login-link"/>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Bienvenue dans votre bibliothèque universitaire</h1>
+
+            <p>
+                Découvrez notre catalogue de livres, consultez les ouvrages
+                disponibles et gérez facilement vos demandes d'emprunt
+                grâce à notre plateforme numérique.
+            </p>
+
+            <h:link outcome="login"
+                    value="Accéder à mon espace"
+                    styleClass="btn"/>
+        </section>
+
+        <section class="features">
+
+            <div class="feature">
+                <h3>Catalogue des livres</h3>
+                <p>
+                    Consultez les livres, leurs auteurs,
+                    leurs catégories et leur disponibilité.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>Demandes d'emprunt</h3>
+                <p>
+                    Envoyez vos demandes d'emprunt
+                    et suivez leur état.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h3>Gestion administrative</h3>
+                <p>
+                    Un espace dédié aux bibliothécaires
+                    pour administrer les ressources.
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Bibliothèque Universitaire - Tous droits réservés.</p>
+    </footer>
+
+</h:body>
+</html>

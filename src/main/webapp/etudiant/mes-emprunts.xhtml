@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-etudiant.xhtml">
+
+    <ui:define name="title">Mes emprunts</ui:define>
+
+    <ui:define name="content">
+
+        <h1>Mes emprunts</h1>
+        <p>Consultez l'état de vos demandes et de vos emprunts.</p>
+
+        <h:messages/>
+
+        <h:form>
+            <h:dataTable value="#{empruntBean.emprunts}" var="e"
+                         border="1" cellpadding="10">
+
+                <h:column>
+                    <f:facet name="header">Livre</f:facet>
+                    #{e.livre.titre}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Date de début</f:facet>
+                    #{e.dateDebut}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Date de fin prévue</f:facet>
+                    #{e.dateFin}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Statut</f:facet>
+                    #{e.statut}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Retour</f:facet>
+                    #{e.rendu ? 'Livre rendu' : 'Non rendu'}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Date de retour effective</f:facet>
+                    #{e.dateRetourEffective}
+                </h:column>
+
+            </h:dataTable>
+
+            <h:outputText value="Aucun emprunt trouvé."
+                          rendered="#{empty empruntBean.emprunts}"/>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+</html>

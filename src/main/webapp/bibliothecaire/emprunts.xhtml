@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-bibliothecaire.xhtml">
+
+    <ui:define name="title">Gestion des emprunts</ui:define>
+
+    <ui:define name="content">
+        <h1>Gestion des emprunts</h1>
+
+        <h:messages style="color: red;"/>
+
+        <h2>Liste des demandes et emprunts</h2>
+
+        <h:form>
+            <h:dataTable value="#{empruntBean.emprunts}" var="e"
+                         border="1" cellpadding="8">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{e.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Étudiant</f:facet>
+                    #{e.etudiant.nom}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Livre</f:facet>
+                    #{e.livre.titre}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Date de début</f:facet>
+                    #{e.dateDebut}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Date de fin</f:facet>
+                    #{e.dateFin}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Statut</f:facet>
+                    #{e.statut}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Retour</f:facet>
+                    #{e.rendu ? 'Rendu' : 'Non rendu'}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+
+                    <h:panelGroup rendered="#{e.statut eq 'EN_ATTENTE'}">
+                        <h:commandButton value="Accepter"
+                                         action="#{empruntBean.accepter(e.id)}"/>
+
+                        <h:commandButton value="Refuser"
+                                         action="#{empruntBean.refuser(e.id)}"
+                                         onclick="return confirm('Refuser cette demande ?');"/>
+                    </h:panelGroup>
+
+                    <h:commandButton value="Enregistrer le retour"
+                                     action="#{empruntBean.enregistrerRetour(e.id)}"
+                                     rendered="#{e.statut eq 'ACCEPTE' and not e.rendu}"
+                                     onclick="return confirm('Confirmer le retour du livre ?');"/>
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

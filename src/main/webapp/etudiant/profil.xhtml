@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-etudiant.xhtml">
+
+    <ui:define name="title">Mon profil</ui:define>
+
+    <ui:define name="content">
+
+        <h1>Mon profil</h1>
+        <p>Consultez vos informations personnelles.</p>
+
+        <h:form>
+            <h:panelGrid columns="2" cellpadding="10">
+
+                <h:outputLabel value="Identifiant :"/>
+                <h:outputText value="#{etudiantBean.etudiant.id}"/>
+
+                <h:outputLabel value="Nom complet :"/>
+                <h:outputText value="#{etudiantBean.etudiant.nom}"/>
+
+                <h:outputLabel value="Adresse email :"/>
+                <h:outputText value="#{etudiantBean.etudiant.email}"/>
+
+                <h:outputLabel value="Téléphone :"/>
+                <h:outputText value="#{etudiantBean.etudiant.tele}"/>
+
+            </h:panelGrid>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+</html>

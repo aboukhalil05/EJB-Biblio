@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/template-etudiant.xhtml">
+
+    <ui:define name="title">Catalogue des livres</ui:define>
+
+    <ui:define name="content">
+
+        <h1>Catalogue des livres</h1>
+        <p>Découvrez les ouvrages disponibles dans notre bibliothèque.</p>
+
+        <h:messages/>
+
+        <h:form>
+            <h:dataTable value="#{livreBean.livres}" var="l"
+                         border="1" cellpadding="10"
+                         rendered="#{not empty livreBean.livres}">
+
+                <h:column>
+                    <f:facet name="header">Titre</f:facet>
+                    #{l.titre}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">ISBN</f:facet>
+                    #{l.isbn}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Auteur</f:facet>
+                    #{l.auteur.nom}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Catégorie</f:facet>
+                    #{l.categorie.libelle}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Genre</f:facet>
+                    #{l.genre}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Année</f:facet>
+                    #{l.anneePublication}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Disponibilité</f:facet>
+                    #{l.disponible ? 'Disponible' : 'Indisponible'}
+                </h:column>
+
+            </h:dataTable>
+
+            <h:outputText value="Aucun livre enregistré."
+                          rendered="#{empty livreBean.livres}"/>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+</html>
